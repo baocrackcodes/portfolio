@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="I automated steering model setup for battery-electric vehicles and built tools to help product owners investigate component performance.">
+<title>Automating Preprocessing for Vehicle Dynamics Simulations | Gia Bao Tran</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<nav class="wrap" aria-label="Main navigation">
+<a href="../index.html#work"><span aria-hidden="true">&larr;</span> Back to selected work</a>
+<a class="brand" href="../index.html">Gia Bao Tran</a>
+</nav>
+</header>
+<main id="main">
+<article class="wrap project-article">
+<p class="eyebrow">Volvo Group</p>
+<h1>Automating Preprocessing for Vehicle Dynamics Simulations</h1>
+<p class="meta">Data Science and Automation Intern</p>
+<p class="intro">I automated steering model setup for battery-electric vehicles and built tools to help product owners investigate component performance.</p>
+<section>
+<h2>Why model setup was the bottleneck</h2>
+<p>Heavy trucks come in many configurations because they need to operate under different loads, terrain, and maneuverability requirements. At Volvo Group, I worked on preprocessing for battery-electric vehicle steering simulations. Preparing a single variant manually took two to five hours, and a small error in component placement or setup could be hard to spot.</p>
+<div class="grid">
+<figure class="project-figure">
+<a href="media/steering-simulation/truck-variants.png"><img src="media/steering-simulation/truck-variants.png" width="646" height="271" loading="lazy" alt="Open full-size image: Table of vehicle configurations"></a>
+<figcaption>Axle arrangement, wheelbase, steering ratio, and suspension type can all vary across truck configurations.</figcaption>
+</figure>
+<figure class="project-figure">
+<a href="media/steering-simulation/axle-cad.png"><img src="media/steering-simulation/axle-cad.png" width="944" height="664" loading="lazy" alt="Open full-size image: CAD view of an axle, suspension, and wheels"></a>
+<figcaption>The starting CAD assembly supplies the geometry and component placement for the simulation model.</figcaption>
+</figure>
+</div>
+</section>
+<section>
+<h2>Building the automated workflow</h2>
+<p>I started with a proof of concept for a few components. I consulted the simulation software provider about file formats and integration options and worked with stakeholders to align on scope. I then standardized the input data with database templates so the same workflow could handle different configurations.</p>
+<figure class="project-figure">
+<a href="media/steering-simulation/workflow.png"><img src="media/steering-simulation/workflow.png" width="1672" height="941" loading="lazy" alt="Open full-size image: Diagram of inputs, automation, and model output"></a>
+<figcaption>The workflow turns a truck and variant selection into a model the simulator can open.</figcaption>
+</figure>
+<ol>
+<li><strong>Select the configuration.</strong> Use the engineers inputs to choose the relevant vehicle and component files.</li>
+<li><strong>Extract the parameters.</strong> Read the CAD metadata and organize the coordinates and component specifications in an intermediate structure.</li>
+<li><strong>Map and generate the model.</strong> Convert component coordinates into the simulation environment's coordinate system and write the parameters in the format the simulator expects.</li>
+</ol>
+<div class="grid">
+<figure class="project-figure">
+<a href="media/steering-simulation/configuration-selection.png"><img src="media/steering-simulation/configuration-selection.png" width="1070" height="712" loading="lazy" alt="Open full-size image: Sketch of truck and variant selections mapped to model IDs"></a>
+<figcaption>The truck and variant selection determines which model inputs the workflow retrieves.</figcaption>
+</figure>
+<figure class="project-figure">
+<a href="media/steering-simulation/component-inputs.png"><img src="media/steering-simulation/component-inputs.png" width="898" height="787" loading="lazy" alt="Open full-size image: Diagram of six data sources feeding a simulation assembly"></a>
+<figcaption>The model draws on axle geometry, spring, damper and tire specifications, and rigid-body data.</figcaption>
+</figure>
+</div>
+<figure class="project-figure">
+<a href="media/steering-simulation/cad-metadata.png"><img src="media/steering-simulation/cad-metadata.png" width="1346" height="444" loading="lazy" alt="Open full-size image: Rows and columns of source CAD metadata"></a>
+<figcaption>The metadata contains component identifiers and coordinate values that the workflow extracts.</figcaption>
+</figure>
+<div class="grid">
+<figure class="project-figure">
+<a href="media/steering-simulation/simulation-points.png"><img src="media/steering-simulation/simulation-points.png" width="636" height="674" loading="lazy" alt="Open full-size image: Reference points traced across the axle and steering assembly"></a>
+<figcaption>The mapped points give the simulator the locations it needs to position and connect components.</figcaption>
+</figure>
+<figure class="project-figure">
+<a href="media/steering-simulation/file-generation.png"><img src="media/steering-simulation/file-generation.png" width="1186" height="786" loading="lazy" alt="Open full-size image: Handwritten sketch of intermediate variables and output fields"></a>
+<figcaption>The sketch shows how filtered values pass through an intermediate structure into the output file.</figcaption>
+</figure>
+</div>
+</section>
+<section>
+<h2>What the workflow produced</h2>
+<p>The generated outputs included half-vehicle models with two spring configurations and an imported axle showing the knuckle-to-axle connection. In my technical presentation, I reported that the workflow brought model build time down from two to five hours to two to five minutes and could generate more than 200 models per day.</p>
+<figure class="project-figure">
+<a href="media/steering-simulation/half-vehicle-model.png"><img src="media/steering-simulation/half-vehicle-model.png" width="776" height="654" loading="lazy" alt="Open full-size image: Half-vehicle model with steering assembly and coordinate markers"></a>
+<figcaption>The generated half-vehicle model shows the steering assembly and its reference axes.</figcaption>
+</figure>
+<div class="grid">
+<figure class="project-figure">
+<a href="media/steering-simulation/spring-configuration-one.png"><img src="media/steering-simulation/spring-configuration-one.png" width="663" height="383" loading="lazy" alt="Open full-size image: Half-vehicle model highlighting the first spring configuration"></a>
+<figcaption>First spring configuration generated by the workflow.</figcaption>
+</figure>
+<figure class="project-figure">
+<a href="media/steering-simulation/spring-configuration-two.png"><img src="media/steering-simulation/spring-configuration-two.png" width="663" height="368" loading="lazy" alt="Open full-size image: Half-vehicle model highlighting the second spring configuration"></a>
+<figcaption>Second spring configuration generated from the alternate input.</figcaption>
+</figure>
+</div>
+<div class="grid">
+<figure class="project-figure">
+<a href="media/steering-simulation/imported-axle.png"><img src="media/steering-simulation/imported-axle.png" width="591" height="570" loading="lazy" alt="Open full-size image: Front view of the imported axle with wheels and steering links"></a>
+<figcaption>The imported axle is shown in the simulation with the surrounding steering components.</figcaption>
+</figure>
+<figure class="project-figure">
+<a href="media/steering-simulation/knuckle-connection.png"><img src="media/steering-simulation/knuckle-connection.png" width="631" height="464" loading="lazy" alt="Open full-size image: Close-up of the highlighted knuckle-to-axle connection"></a>
+<figcaption>A close-up shows where the knuckle connects to the axle in the generated model.</figcaption>
+</figure>
+</div>
+<p>I proposed a front end so engineers could choose a configuration and run the workflow directly. I also identified opportunities to reuse the data processing and coordinate mapping in other simulation workflows.</p>
+</section>
+<section>
+<h2>Vehicle data analysis</h2>
+<p>Alongside the simulation work, I built a Python framework to retrieve, filter, and analyze more than 200 vehicle-generated data labels. I used pandas, NumPy, and SQL-based workflows to support reporting. The framework helped product owners examine component performance and investigate the root causes of issues.</p>
+<figure class="project-figure">
+<a href="media/steering-simulation/data-roadmap.png"><img src="media/steering-simulation/data-roadmap.png" width="1308" height="674" loading="lazy" alt="Open full-size image: Roadmap from data collection and modeling to analytics"></a>
+<figcaption>The presentation?s broader roadmap shows how simulation models and vehicle data could support later analytics.</figcaption>
+</figure>
+</section>
+</article>
+</main>
+<footer><nav class="wrap" aria-label="Footer navigation">
+<a href="../index.html#work"><span aria-hidden="true">&larr;</span> Back to selected work</a>
+<a class="brand" href="../index.html">Gia Bao Tran</a>
+</nav></footer>
+</body>
+</html>

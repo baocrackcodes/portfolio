@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer vision for automated droplet detection and contact angle measurement at SharkNinja.">
+<title>Contact Angle Detection | Gia Bao Tran</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<nav class="wrap" aria-label="Main navigation">
+<a href="../index.html#work"><span aria-hidden="true">&larr;</span> Back to selected work</a>
+<a class="brand" href="../index.html">Gia Bao Tran</a>
+</nav>
+</header>
+<main id="main">
+<article class="wrap project-article">
+<p class="eyebrow">SharkNinja Product Test Engineering Co-op</p>
+<h1>Contact Angle Detection</h1>
+<p class="intro">I built a computer vision tool to detect droplets in images and measure their contact angles automatically.</p>
+<section>
+<h2>How contact angle is measured</h2>
+<p>In a side-view image, the sample surface defines a baseline. The two points where the bubble profile meets that line are the contact points. At each point, the contact angle is measured between the surface baseline and the tangent to the bubble profile, using the same phase convention on both sides. The resulting left and right angles can differ.</p>
+<p>In the original ImageJ workflow, an operator used a plugin to manually fit a green curve to the bubble outline. The fit provided the tangent at each contact point. The operator had to adjust the curve for every image, so the measurement depended on how well the curve matched the visible boundary.</p>
+<figure class="project-figure">
+<a href="media/contact-angle-detection/measurement-example.jpg"><img src="media/contact-angle-detection/measurement-example.jpg" width="1000" height="653" alt="Contact angle illustration with two readings marked at opposite ends of the surface baseline"></a>
+<figcaption>Illustrative measurement. The diagonal line marks the sample surface. The angle between the surface and the profile tangent is 119.86° at the lower-left contact point and 91.35° at the upper-right contact point.</figcaption>
+</figure>
+</section>
+<section>
+<h2>Standardizing image capture</h2>
+<p>I built a fixture to keep exposure consistent across images and minimize glare from the glass. With fewer bright reflections and a more consistent silhouette, the bubble was easier to distinguish from the background.</p>
+</section>
+<section>
+<h2>Detecting the bubble boundary with OpenCV</h2>
+<ol>
+<li><strong>Convert to grayscale.</strong> I converted each image to a single intensity channel to prepare it for segmentation and edge detection.</li>
+<li><strong>Reduce sensor noise.</strong> I used <code>cv2.GaussianBlur()</code> to smooth random intensity fluctuations before detecting edges. I also tested <code>cv2.bilateralFilter()</code> because it can preserve boundaries while smoothing noise. It gave poorer results on these images and took longer, so I kept the Gaussian filter.</li>
+<li><strong>Segment the bubble.</strong> I tested different cutoff values with <code>cv2.threshold()</code>. The strong intensity contrast between the bubble and the background made a simple threshold a good fit for these images.</li>
+<li><strong>Detect the boundary.</strong> I applied <code>cv2.Canny()</code> to identify the outline. That outline supplies the profile for estimating the tangents where the bubble meets the baseline.</li>
+</ol>
+<p>The fixture and original droplet images are SharkNinja property and cannot be shared.</p>
+</section>
+<section>
+<h2>Outcome</h2>
+<p>The tool reduced manual analysis time by 99%.</p>
+</section>
+</article>
+</main>
+<footer><nav class="wrap" aria-label="Footer navigation">
+<a href="../index.html#work"><span aria-hidden="true">&larr;</span> Back to selected work</a>
+<a class="brand" href="../index.html">Gia Bao Tran</a>
+</nav></footer>
+</body>
+</html>

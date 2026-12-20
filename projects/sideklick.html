@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sideklick is a Georgia Tech capstone project exploring a pocket scanner and companion app for handwritten notes.">
+<title>Sideklick | Gia Bao Tran</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<nav class="wrap" aria-label="Main navigation">
+<a href="../index.html#work"><span aria-hidden="true">&larr;</span> Back to selected work</a>
+<a class="brand" href="../index.html">Gia Bao Tran</a>
+</nav>
+</header>
+<main id="main">
+<article class="wrap project-article">
+<p class="eyebrow">Georgia Tech Capstone design</p>
+<h1>Sideklick</h1>
+<p class="intro">Our team designed a pen-shaped scanner and companion app to make handwritten notes on ordinary paper easier to capture, organize, and find.</p>
+<section>
+<h2>From paper to searchable notes</h2>
+<p>We wanted users to keep writing on the notebooks they already carried. The proposed workflow used a handheld camera to capture a page and Bluetooth Low Energy to send the image to a companion app. The app would use optical character recognition to make captured notes searchable. We also proposed NFC tags as a way to associate captures with a notebook or other physical source.</p>
+</section>
+<section>
+<h2>Customer discovery and design targets</h2>
+<p>We interviewed about 100 people across academia and creative fields. Participants described frustrations with proprietary paper and hardware and difficulty bringing handwritten notes into their existing digital tools.</p>
+<figure class="project-figure">
+<a href="media/sideklick/customer-research.png" aria-label="Open full-size three pie charts showing interviewee backgrounds, professions, and note-taking use cases">
+<img src="media/sideklick/customer-research.png" width="1344" height="599" loading="lazy" alt="Three pie charts showing interviewee backgrounds, professions, and note-taking use cases">
+</a>
+<figcaption>Customer discovery results. Academia accounted for 67% of the interviewee backgrounds. Personal note-taking (26.6%), brainstorming (22.5%), and collaborative note-taking (20.2%) were the three largest use cases in the report. Select the image to view it at full size.</figcaption>
+</figure>
+<p>We used a House of Quality to turn customer needs into engineering targets, including capture readiness in under 700 ms, image resolution above 720p, and an assembled weight under 100 g. The team ranked safety as the highest priority, which made heat management a consideration for the compact enclosure.</p>
+<figure class="project-figure">
+<a href="media/sideklick/house-of-quality.png" aria-label="Open full-size house of Quality matrix linking safety and user experience needs to engineering requirements">
+<img src="media/sideklick/house-of-quality.png" width="787" height="568" loading="lazy" alt="House of Quality matrix linking safety and user experience needs to engineering requirements">
+</a>
+<figcaption>House of Quality. Filled circles mark strong relationships, including those between overheating prevention and component fit, enclosure volume, and processing speed. Select the image to view it at full size.</figcaption>
+</figure>
+</section>
+<section>
+<h2>Enclosure and electronics</h2>
+<p>We machined a 6061 aluminum body to evaluate the form factor, ergonomics, and durability. The enclosure showed no significant visible damage in initial drops from desk height. It needed dimensional adjustments to fit all the planned electronics.</p>
+<figure class="project-figure">
+<img src="media/sideklick/machined-prototype.jpg" width="529" height="529" loading="lazy" alt="Machined aluminum Sideklick enclosure with a pen-like profile">
+<figcaption>The machined enclosure used to evaluate the size and feel of the handheld scanner.</figcaption>
+</figure>
+<p>Early development used a Raspberry Pi and NoIR camera. The team proposed a Cortex-M0-based board and a different camera module for the compact design.</p>
+<figure class="project-figure">
+<img src="media/sideklick/exploded-view.jpg" width="1263" height="731" loading="lazy" alt="Exploded CAD view showing the camera, enclosure, internal mount, and electronics">
+<figcaption>Exploded CAD view showing how the camera, internal mount, and electronics would fit inside the enclosure.</figcaption>
+</figure>
+</section>
+<section>
+<h2>Prototype results and remaining tests</h2>
+<p>The team report records a capture-readiness result below the 700 ms target. Preliminary testing of the beta app also gave the team feedback on navigation and Bluetooth setup.</p>
+<p>In Bluetooth tests, the team found that some devices could negotiate an MTU of up to 517 bytes, while others supported about 182 bytes. That variation made packet-size negotiation important for transferring images across different devices. Beta app testers also reported that the server-based handwriting-to-ink feature felt slow.</p>
+<p>Formal scan legibility and handwriting recognition tests still depended on the integrated system. The team also needed to measure end-to-end processing time and verify that the fully assembled device met the under-100 g target.</p>
+</section>
+<section>
+<h2>Product demo</h2>
+<figure class="project-figure">
+<video class="project-video" controls preload="none" aria-label="Sideklick product demonstration">
+<source src="media/sideklick/product-demo.mp4" type="video/mp4">
+</video>
+<figcaption>A demonstration of Sideklick, with spoken commentary explaining the design choices behind it.</figcaption>
+</figure>
+<p><a href="media/sideklick/product-demo.mp4" download>Download the demo video (MP4, 86 MB)</a></p>
+</section>
+<section>
+<h2>Project team</h2>
+<p>Ian Boraks, Drake Kelly, Tejan Poage, Vishnesh Jayanthi Ramanathan, Gia Bao Tran, and Abhinav Vemulapalli.</p>
+</section>
+</article>
+</main>
+<footer><nav class="wrap" aria-label="Footer navigation">
+<a href="../index.html#work"><span aria-hidden="true">&larr;</span> Back to selected work</a>
+<a class="brand" href="../index.html">Gia Bao Tran</a>
+</nav></footer>
+</body>
+</html>

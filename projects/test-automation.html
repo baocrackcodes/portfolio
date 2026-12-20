@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="I built a Python tool to automate sensor data collection and reporting for a test protocol run hundreds of times daily.">
+<title>SharkNinja Centralized Test Automation System | Gia Bao Tran</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<nav class="wrap" aria-label="Main navigation">
+<a href="../index.html#work"><span aria-hidden="true">&larr;</span> Back to selected work</a>
+<a class="brand" href="../index.html">Gia Bao Tran</a>
+</nav>
+</header>
+<main id="main">
+<article class="wrap project-article">
+<p class="eyebrow">SharkNinja</p>
+<h1>SharkNinja Centralized Test Automation System</h1>
+<p class="meta">Product Test Engineering Co-op January to July 2026</p>
+<p class="intro">I built a Python tool to automate sensor data collection and reporting for a test protocol run hundreds of times daily.</p>
+<section>
+<h2>The challenge</h2>
+<p>The current workflow involves engineer teaching technicians the protocol, then technicians would do the tests and write down the results. Finally engineers would have to post-process this data into an excel template to do data analysis. This tool solves the problem of onboarding technicians as there are live instructions, demos and diagrams. They will also not make transcription errors as all data are serially communicated between the test apparatus and the app. The engineers would also have the results in the form of their choosing instantaneously. </p>
+</section>
+<section>
+<h2>How I built it</h2>
+<p>I integrated real-time serial communication into a Python application that collects, cleans, validates, and reports test data. I worked with other engineers on a workflow that could support multiple protocols, using data integrity checks, root-cause analysis, and software validation to improve reliability.</p>
+</section>
+<section>
+<h2>From test protocol to Excel report</h2>
+<p>A custom-built agent already in use at SharkNinja parsed the company?s test protocols and produced lightweight JSON files. Each file represented the protocol as an ordered sequence of steps that the Python application could read and run.</p>
+<p>The workflow also took a sample Excel workbook as a template. Each JSON step was mapped to its corresponding output cell, so the application could write validated readings directly into the expected report format.</p>
+</section>
+<section>
+<h2>Technician interface</h2>
+<p>The interface guided technicians from test selection through live readings and timed measurements. They could record or retake a reading at the relevant step and save their progress during a run.</p>
+<figure class="project-figure">
+<a href="media/test-automation/interface-recreation.jpg"><img src="media/test-automation/interface-recreation.jpg" width="920" height="1104" loading="lazy" alt="Three screens for test setup, live serial measurements, and a timed measurement"></a>
+<figcaption>Figma recreation of the production interface showing test setup, live measurement, and a timed step. Company-sensitive details were omitted.</figcaption>
+</figure>
+</section>
+<section>
+<h2>Results</h2>
+<p>Step-by-step guidance helped technicians get up to speed faster. The application populated the Excel workbook during the test, eliminating manual post-processing for engineers. When a run went wrong, the recorded steps and readings made it easier to find where the issue started and trace what happened afterward.</p>
+</section>
+</article>
+</main>
+<footer><nav class="wrap" aria-label="Footer navigation">
+<a href="../index.html#work"><span aria-hidden="true">&larr;</span> Back to selected work</a>
+<a class="brand" href="../index.html">Gia Bao Tran</a>
+</nav></footer>
+</body>
+</html>

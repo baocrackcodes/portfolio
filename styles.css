@@ -1,0 +1,247 @@
+/* Edit these color variables to update the palette across the site. */
+:root{color-scheme:dark;--bg:#1F2A44;--ink:#f6f3ef;--muted:#d4d9e3;--accent:#C7B8A6;--accent-hover:#e2d7ca;--focus:#F2EF38;--line:#52617b;--panel:#273550;--hero-glow:#354563}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:.25em}
+a:focus-visible{outline:2px solid var(--focus);outline-offset:5px}
+.wrap{width:min(70rem,calc(100% - 2.5rem));margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+nav,.actions{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+nav{justify-content:space-between;padding:1.1rem 0}
+nav ul{display:flex;gap:1rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.brand{font-weight:740;color:var(--ink)}
+
+/* The hero introduces the portfolio and holds the portrait alongside the name. */
+.hero{padding:clamp(3.5rem,9vw,8rem) 0;background:radial-gradient(ellipse at 80% 12%,var(--hero-glow),transparent 65%)}
+.eyebrow,.meta{font: .875rem/1.5 ui-monospace,monospace;color:var(--accent)}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(3.3rem,10vw,8rem);line-height:1.02;letter-spacing:-.075em;margin:.55rem 0 1.25rem}
+h2{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.045em;line-height:1.12;margin-bottom:1.7rem}
+h3{font-size:1.35rem;line-height:1.25}
+.intro{font-size:clamp(1.1rem,2.5vw,1.4rem);max-width:40rem;color:var(--muted)}
+.actions{margin-top:1.8rem}
+.button{padding:.65rem 1rem;border-radius:.3rem;background:var(--accent);color:var(--bg);font-weight:700;text-decoration:none}
+.button:hover{background:var(--accent-hover)}
+section:not(.hero){padding:clamp(2.7rem,6vw,5rem) 0;border-top:1px solid var(--line)}
+/* The grid fits as many cards as the available width allows. */
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}
+.card{padding:1.5rem;background:var(--panel);border:1px solid var(--line);border-radius:.55rem}
+.card p,.entry p,.details p{color:var(--muted);margin-top:.6rem}
+.card .meta,.entry .meta{color:var(--accent)}
+.card h3{margin-top:.55rem}
+.entry{display:grid;grid-template-columns:minmax(11rem,1fr) 2fr;gap:1rem;padding:1.35rem 0;border-top:1px solid var(--line)}
+.stack{display:grid;gap:1.25rem}
+footer{padding:1.5rem 0;border-top:1px solid var(--line);color:var(--muted)}
+.skip{position:absolute;left:1rem;top:-10rem;background:var(--bg);padding:.5rem}.skip:focus{top:1rem}
+@media(max-width:38rem){.entry{grid-template-columns:1fr;gap:.3rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,32rem);align-items:center;gap:clamp(2rem,5vw,4rem)}
+.hero h1{font-size:clamp(3.3rem,8vw,6.5rem)}
+.portrait{position:relative;width:100%;aspect-ratio:1;margin:0;overflow:hidden;border:1px dashed var(--line);border-radius:.55rem;background:var(--panel);color:var(--muted)}
+.portrait img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+
+/* Move the portrait below the intro when space is limited. */
+@media(max-width:48rem){.hero-layout{grid-template-columns:1fr}.portrait{max-width:32rem}}
+
+/* Project articles share the portfolio palette and use a narrower reading width. */
+.project-article {
+  max-width: 46rem;
+  padding-block: clamp(2.5rem, 7vw, 5rem);
+}
+.project-article h1 {
+  font-size: clamp(2.5rem, 7vw, 4.75rem);
+  letter-spacing: -.055em;
+  line-height: 1.08;
+}
+.project-article .intro { margin-top: 1rem; }
+.project-article section {
+  margin-top: 2rem;
+  padding: 1.5rem 0 0;
+}
+.project-article h2 {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  margin-bottom: .65rem;
+}
+.project-article section p { color: var(--muted); }
+
+.project-figure { margin: 1.5rem 0; }
+.project-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .4rem;
+}
+.project-figure figcaption {
+  margin-top: .5rem;
+  color: var(--muted);
+  font-size: .9375rem;
+}
+.project-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: .75rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--panel);
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+.project-tag {
+  padding: .2rem .65rem;
+  border-radius: 999px;
+  font-size: .875rem;
+  font-weight: 650;
+  color: var(--ink);
+  background: var(--line);
+}
+/* Project tag colors */
+.project-tag--engineering { background: #3d4659; color: #e9edf5; }
+.project-tag--school { background: #29365c; color: #dee6ff; }
+.project-tag--internship { background: #194940; color: #c7fae9; }
+.project-tag--biomedical { background: #492e5e; color: #f2ddff; }
+.project-tag--consumer { background: #563917; color: #ffe5bf; }
+.project-tag--automation { background: #61283d; color: #ffdfeb; }
+.project-tag--robotics { background: #194665; color: #d4efff; }
+.project-tag--automotive { background: #3a3a3a; color: #f0f0f0; }
+.project-tag--computer-vision { background: #4b3c28; color: #f5e7ca; }
+video.project-video { height: auto; }
+
+
+
+/* Education and technical expertise */
+.education-summary {
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.degree-list {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0 0;
+}
+.degree-list dt { font-weight: 700; }
+.degree-list dd { margin: .25rem 0 0; color: var(--muted); }
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 2.5rem;
+  padding-top: 1.75rem;
+}
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: .75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.skill-list li {
+  padding: .35rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: .9375rem;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 42rem) {
+  .skills-grid { grid-template-columns: 1fr; }
+}
+
+/* Tie the background blend to the reader's position on the page. */
+@keyframes portfolio-background {
+  0%, 100% { background-color: var(--bg); }
+  35% { background-color: #303553; }
+  70% { background-color: #243b4b; }
+}
+
+@supports (animation-timeline: scroll(root block)) {
+  @media (prefers-reduced-motion: no-preference) {
+    body {
+      animation: portfolio-background 1s linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Static mode for the local side-by-side background preview. */
+body:has(#static-preview:target) { animation: none; }
+
+/* Selected work tag filter */
+.work-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  margin-bottom: 1.7rem;
+}
+.work-heading h2 { margin: 0; }
+.work-filter { position: relative; max-width: 100%; }
+.work-filter summary {
+  cursor: pointer;
+  padding: .45rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: var(--panel);
+  color: var(--accent);
+}
+.work-filter summary:focus-visible,
+.work-filter-panel :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.work-filter-count {
+  margin-inline-start: .25rem;
+  font-weight: 700;
+}
+.work-filter-panel {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + .45rem);
+  z-index: 2;
+  width: min(19rem, calc(100vw - 2.5rem));
+  padding: .9rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--panel);
+  box-shadow: 0 .75rem 1.75rem #0005;
+}
+.work-filter-panel fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.work-filter-panel legend { margin-bottom: .4rem; color: var(--muted); font-size: .875rem; }
+.work-filter-options label {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .3rem 0;
+  cursor: pointer;
+}
+.work-filter-options input { margin: 0; accent-color: var(--accent); }
+.work-filter-clear {
+  margin-top: .6rem;
+  padding: .35rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.work-filter-clear:enabled { cursor: pointer; }
+.work-filter-clear:disabled { opacity: .6; }
+.work-filter-status { margin: -.85rem 0 .85rem; color: var(--muted); }
+.work-filter-status:empty { display: none; }
+@media (max-width: 34rem) {
+  .work-filter-panel { inset-inline: 0 auto; }
+}

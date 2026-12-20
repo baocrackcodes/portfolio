@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Our Georgia Tech team built a four-degree-of-freedom robot and tested its motion control by drawing a circle with a pen.">
+<title>Four-axis surgical robot prototype | Gia Bao Tran</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<nav class="wrap" aria-label="Main navigation">
+<a href="../index.html#work"><span aria-hidden="true">&larr;</span> Back to selected work</a>
+<a class="brand" href="../index.html">Gia Bao Tran</a>
+</nav>
+</header>
+<main id="main">
+<article class="wrap project-article">
+<p class="eyebrow">Georgia Tech</p>
+<h1>Four-axis surgical robot prototype</h1>
+<p class="intro">Our Georgia Tech team built a four-degree-of-freedom robot and tested its motion control by drawing a circle with a pen.</p>
+<section>
+<h2>The design challenge</h2>
+<p>For BMED 6739, our team set out to build a four-joint robot that could draw a circle on an inclined surface. The pen trace gave us a visible way to compare the intended path with the motion the hardware produced.</p>
+</section>
+<section>
+<h2>Building the arm</h2>
+<p>We modeled the arm in SolidWorks and printed the links in PLA. The base rotates about a vertical axis, while the other joints bend the arm and position the tool. We added wire openings and removable motor covers for assembly and revised the printed clearances after mating parts interfered.</p>
+<p>The second joint needed more holding torque with the arm extended. We replaced its motor and shortened the link to reduce the load. The new motor could hold the arm in that configuration, but starting motion at full extension remained difficult.</p>
+<figure class="project-figure">
+<img src="media/surgical-robot/robot-build.png" width="964" height="818" loading="lazy" alt="Side view of the robot with its purple arm extended above the yellow base">
+<figcaption>Side view of the assembled prototype with the arm extended. The motor cover, wiring opening, and rotating base are visible.</figcaption>
+</figure>
+</section>
+<section>
+<h2>From a circle to motor steps</h2>
+<p>I worked on the MATLAB motion controller and Arduino integration. We modeled the arm using Denavit-Hartenberg parameters based on measurements of the assembled robot. MATLAB generated circular waypoints in a tilted plane and used forward kinematics to estimate the pen-tip position from the modeled joint angles.</p>
+<p>The resolved-rate controller used a weighted, regularized Jacobian solve to convert desired pen-tip motion into joint velocities. MATLAB integrated those velocities and sent the resulting changes in joint angle over serial. The Arduino converted the angles to step counts and drove the four motors with AccelStepper.</p>
+</section>
+<section>
+<h2>Download the code</h2>
+<ul>
+<li><a href="media/surgical-robot/final_code_group3.m" download>Download the MATLAB motion controller (.m)</a></li>
+<li><a href="media/surgical-robot/Final_Code_Group3.ino" download>Download the Arduino motor-control sketch (.ino)</a></li>
+</ul>
+</section>
+<section>
+<h2>Circle-tracing test</h2>
+<p>The trace followed the overall circular path, with visible gaps and sections that departed from the reference. One challenge was step resolution. Some calculated joint movements were smaller than the 1.8° full step of the main motors. We explored microstepping, waypoint spacing, and how to handle small angle commands. Microstepping reduced the available holding torque in our setup.</p>
+<figure class="project-figure">
+<img src="media/surgical-robot/circle-trace.jpg" width="2016" height="1642" loading="lazy" alt="Interrupted blue pen trace compared with a yellow reference circle">
+<figcaption>Circle-tracing trial with 15 waypoints and a 6 cm target radius. The blue ink is the physical trace. The yellow overlay shows the reference circle.</figcaption>
+</figure>
+<p>Our next steps were to test on a fixture at multiple inclinations, improve motion at full extension, and compare ways to make the trace smoother within the motors' step resolution.</p>
+</section>
+<section>
+<h2>Prototype demo</h2>
+<p>The 75-second clip shows the arm tracing a circle on a hand-held inclined sheet. Around 0:42, most of the blue trace is visible behind the arm.</p>
+<video class="project-video" controls preload="none" width="1920" height="1080" poster="media/surgical-robot/circle-trace.jpg">
+<source src="media/surgical-robot/robot-demo.mov" type="video/quicktime">
+</video>
+<p><a href="media/surgical-robot/robot-demo.mov" download>Download the original demo video (MOV, 89 MB)</a></p>
+</section>
+</article>
+</main>
+<footer><nav class="wrap" aria-label="Footer navigation">
+<a href="../index.html#work"><span aria-hidden="true">&larr;</span> Back to selected work</a>
+<a class="brand" href="../index.html">Gia Bao Tran</a>
+</nav></footer>
+</body>
+</html>

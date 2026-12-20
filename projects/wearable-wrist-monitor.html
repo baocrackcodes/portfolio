@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Our Georgia Tech team prototyped a wrist monitor that used surface electromyography (EMG) and bioimpedance to explore feedback during prolonged typing.">
+<title>Monitoring wrist posture and muscle fatigue | Gia Bao Tran</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<nav class="wrap" aria-label="Main navigation">
+<a href="../index.html#work"><span aria-hidden="true">&larr;</span> Back to selected work</a>
+<a class="brand" href="../index.html">Gia Bao Tran</a>
+</nav>
+</header>
+<main id="main">
+<article class="wrap project-article">
+<p class="eyebrow">Georgia Tech</p>
+<h1>Monitoring wrist posture and muscle fatigue</h1>
+<p class="intro">Our Georgia Tech team prototyped a wrist monitor that used surface electromyography (EMG) and bioimpedance to explore feedback during prolonged typing.</p>
+<section>
+<h2>Design goal</h2>
+<p>We wanted to explore whether a wearable could use forearm muscle activity and changes in tissue resistance to prompt someone to adjust their wrist posture during long typing sessions. The prototype explored two sensing methods, each with its own hardware and processing requirements.</p>
+<figure class="project-figure">
+<img src="media/wrist-monitor/block-diagram.png" width="1460" height="784" loading="lazy" alt="Block diagram with separate EMG and bioimpedance signal paths">
+<figcaption>Proposed system architecture. The EMG path conditions the muscle signal while the bioimpedance path uses a dedicated evaluation board. The Arduino and LCD handle output.</figcaption>
+</figure>
+</section>
+<section>
+<h2>Measuring forearm muscle activity</h2>
+<p>The EMG circuit used surface electrodes, an instrumentation amplifier, and high-pass and low-pass filters to condition the signal before sampling it with an Arduino Uno. The setup also included an LCD.</p>
+<p>The processing pipeline removed the mean, rectified and smoothed the signal, then calculated its root-mean-square amplitude. The demo evaluated amplitude and peak-count thresholds. We also analyzed the recordings in MATLAB.</p>
+<figure class="project-figure">
+<img src="media/wrist-monitor/emg-electrodes.jpg" width="2048" height="1293" loading="lazy" alt="Three adhesive electrodes placed along the arm">
+<figcaption>Electrode placement for the surface EMG test. The team used this arrangement to record forearm muscle activity.</figcaption>
+</figure>
+<figure class="project-figure">
+<img src="media/wrist-monitor/emg-demo-preview.png" width="1614" height="886" loading="lazy" alt="Six MATLAB plots showing EMG signals at three processing stages">
+<figcaption>MATLAB analysis of two posture recordings. Each row shows the rectified signal, smoothed signal, and root-mean-square amplitude with detected peaks. The recordings have different sample counts.</figcaption>
+</figure>
+</section>
+<section>
+<h2>Comparing bioimpedance at two frequencies</h2>
+<p>The bioimpedance setup used an AD5940 evaluation board and four electrodes. We explored comparing changes in resistance at 5 kHz and 100 kHz. The proposed metric divided the change at 100 kHz by the change at 5 kHz as a candidate measure to evaluate against fatigue.</p>
+<figure class="project-figure">
+<img src="media/wrist-monitor/bioimpedance-setup.png" width="1910" height="828" loading="lazy" alt="Circuit schematic connecting electrode inputs, the AD5940, Arduino, and LCD">
+<figcaption>Bioimpedance circuit schematic. It shows the electrode connections, protection circuitry, and interface between the measurement board and display.</figcaption>
+</figure>
+</section>
+<section>
+<h2>Prototype demos</h2>
+<iframe class="project-video" src="https://drive.google.com/file/d/14SE-U_NXd-svBRckDenrfyhpYQeMgRml/preview" title="EMG prototype demo" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+<p><a href="https://drive.google.com/file/d/14SE-U_NXd-svBRckDenrfyhpYQeMgRml/view">Open the EMG demo in Google Drive</a></p>
+<div class="grid">
+<figure class="project-figure">
+<img src="media/wrist-monitor/bioimpedance-second-preview.jpg" width="1080" height="1920" loading="lazy" alt="Bench setup with wrist electrodes, Arduino, and LCD before exertion">
+<figcaption>Before exertion. The bench setup shows the electrode leads, Arduino, and readout.</figcaption>
+</figure>
+<figure class="project-figure">
+<img src="media/wrist-monitor/bioimpedance-demo-preview.jpg" width="1080" height="1920" loading="lazy" alt="Bench setup with a participant gripping a handle">
+<figcaption>After exertion. The clip shows the same measurement setup during the follow-up test.</figcaption>
+</figure>
+</div>
+<ul>
+<li><a href="https://drive.google.com/file/d/1iSIKO1kY42JDLqgSeH6alaaRb6tiRN83/view">Watch the bioimpedance demo before exertion</a></li>
+<li><a href="https://drive.google.com/file/d/1XjzyxJFb8MLrTVwPjhBrDycHD7k7BzZW/view">Watch the bioimpedance demo after exertion</a></li>
+</ul>
+</section>
+<section>
+<h2>What the prototype demonstrated</h2>
+<p>The team demonstrated the EMG processing workflow. The Uno's 10-bit analog-to-digital converter and 2 KB of SRAM limited signal resolution and buffering. Electrode space and movement complicated the bioimpedance setup. Automated dual-frequency collection and live ratio calculation remained open engineering tasks, and the proposed fatigue thresholds still needed validation.</p>
+</section>
+<section>
+<h2>Next steps</h2>
+<p>We proposed a microcontroller with more memory and higher analog resolution, smaller electrodes to fit both sensing systems, and an accelerometer to schedule bioimpedance readings when the hand is still. Testing with more participants under controlled conditions would let the team evaluate the proposed thresholds.</p>
+</section>
+</article>
+</main>
+<footer><nav class="wrap" aria-label="Footer navigation">
+<a href="../index.html#work"><span aria-hidden="true">&larr;</span> Back to selected work</a>
+<a class="brand" href="../index.html">Gia Bao Tran</a>
+</nav></footer>
+</body>
+</html>

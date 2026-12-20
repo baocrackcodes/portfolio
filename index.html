@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The description and title are used in browser tabs, search results, and link previews. -->
+
+<meta name="description" content="Gia Bao Tran’s mechanical engineering portfolio featuring test automation, simulation, and robotics.">
+<title>Gia Bao Tran | Professional Portfolio</title>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<!-- Each hash link should match the ID of its destination section. -->
+<nav class="wrap" aria-label="Main navigation">
+<a class="brand" href="#top">Gia Bao Tran</a>
+<ul><li><a href="#work">Work</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+</header>
+<span id="static-preview" hidden></span>
+<main id="main">
+
+<!-- Edit the headline, introduction, and main links in this section. -->
+<section class="hero" id="top" aria-labelledby="home-title">
+<div class="wrap hero-layout">
+<div>
+<p class="eyebrow">Work Portfolio</p>
+<h1 id="home-title">Gia Bao Tran</h1>
+<p class="intro">I bridge the gap between technical capabilities and real-world needs, building solutions that improve workflows and deliver meaningful value.</p>
+<div class="actions"><a class="button" href="#work">Explore my work</a><a class="button" href="https://www.linkedin.com/in/giabao2104/">LinkedIn</a></div>
+</div>
+<!-- Keep portrait.jpg beside index.html so the image loads with the site. -->
+<div class="portrait"><img src="portrait.jpg" alt="Gia Bao Tran"></div>
+</div>
+</section>
+<!-- Engineering highlights. Link each card title to its article in the projects folder. -->
+<!-- Copy or remove list items in each project-tags list to change that card's tags. -->
+<section id="work">
+<div class="wrap">
+<div class="work-heading">
+<h2>Selected work</h2>
+<details class="work-filter" hidden>
+<summary aria-controls="work-filter-options">Filter by tag <span class="work-filter-count" hidden></span></summary>
+<div class="work-filter-panel" id="work-filter-options">
+<fieldset>
+<legend>Show projects matching any selected tag</legend>
+<div class="work-filter-options"></div>
+</fieldset>
+<button type="button" class="work-filter-clear" disabled>Clear filters</button>
+</div>
+</details>
+</div>
+<p class="work-filter-status" role="status"></p>
+<div class="grid">
+<article class="card">
+<p class="meta">Volvo Group · Vehicle simulation</p>
+<h3><a href="projects/steering-simulation.html">Automating Preprocessing for Vehicle Dynamics Simulations</a></h3>
+<p>Automated battery-electric vehicle steering model configuration and simulation preprocessing. Built a Python framework to analyze more than 200 vehicle data labels and help product owners diagnose component behavior.</p>
+<ul class="project-tags" aria-label="Project tags" role="list">
+  <li class="project-tag project-tag--internship">Internship Project</li>
+    <li class="project-tag project-tag--automotive">Automotive</li>
+  <li class="project-tag project-tag--automation">Automation</li>
+  <li class="project-tag project-tag--engineering">Engineering</li>
+</ul>
+</article>
+<article class="card">
+<p class="meta">SharkNinja · Test automation</p>
+<h3><a href="projects/test-automation.html">SharkNinja Centralized Test Automation System</a></h3>
+<p>Built a Python tool that reads sensor data over a serial connection and automates collection, cleaning, validation, and reporting for a test protocol run hundreds of times daily.</p>
+<ul class="project-tags" aria-label="Project tags" role="list">
+  <li class="project-tag project-tag--internship">Internship Project</li>
+  <li class="project-tag project-tag--consumer">Consumer Electronics</li>
+  <li class="project-tag project-tag--automation">Automation</li>
+  <li class="project-tag project-tag--engineering">Engineering</li>
+</ul>
+</article>
+<article class="card">
+<p class="meta">SharkNinja · Computer vision</p>
+<h3><a href="projects/contact-angle-detection.html">Contact Angle Detection</a></h3>
+<p>Built a computer vision tool to detect droplets and measure contact angles, reducing manual analysis time by 99%.</p>
+<ul class="project-tags" aria-label="Project tags" role="list">
+  <li class="project-tag project-tag--internship">Internship Project</li>
+  <li class="project-tag project-tag--computer-vision">Computer Vision</li>
+  <li class="project-tag project-tag--engineering">Engineering</li>
+</ul>
+</article>
+<article class="card">
+<p class="meta">Georgia Tech · Product design</p>
+<h3><a href="projects/sideklick.html">Sideklick: A pocket scanner for handwritten notes</a></h3>
+<p>Designed a pen-shaped scanner and companion app concept for capturing, organizing, and searching handwritten notes on ordinary paper.</p>
+<ul class="project-tags" aria-label="Project tags" role="list">
+  <li class="project-tag project-tag--school">School Project</li>
+  <li class="project-tag project-tag--consumer">Consumer Electronics</li>
+  <li class="project-tag project-tag--engineering">Engineering</li>
+</ul>
+</article>
+<article class="card">
+<p class="meta">Georgia Tech · Teaching Robotics</p>
+<h3><a href="projects/robotics-head-graduate-teaching-assistant.html">Robotics Head Graduate Teaching Assistant</a></h3>
+<p>Led 40 undergraduate teaching assistants in designing and running a robotics competition for 350 students. Mentored students in prototyping, robot programming, and test planning.</p>
+<ul class="project-tags" aria-label="Project tags" role="list">
+  <li class="project-tag project-tag--robotics">Robotics</li>
+  <li class="project-tag project-tag--engineering">Engineering</li>
+</ul>
+</article>
+<article class="card">
+<p class="meta">Georgia Tech · Robotics prototype</p>
+<h3><a href="projects/surgical-robot.html">Four-axis surgical robot prototype</a></h3>
+<p>Implemented inverse kinematics and resolved-rate control in MATLAB. Used serial communication with an Arduino to control the end effector in real time.</p>
+<ul class="project-tags" aria-label="Project tags" role="list">
+  <li class="project-tag project-tag--school">School Project</li>
+  <li class="project-tag project-tag--biomedical">Biomedical Devices</li>
+  <li class="project-tag project-tag--robotics">Robotics</li>
+  <li class="project-tag project-tag--engineering">Engineering</li>
+</ul>
+</article>
+<article class="card">
+<p class="meta">Georgia Tech · Wearable sensing</p>
+<h3><a href="projects/wearable-wrist-monitor.html">Monitoring wrist posture and muscle fatigue</a></h3>
+<p>Prototyped EMG and bioimpedance sensing to explore feedback on wrist posture and fatigue during prolonged typing.</p>
+<ul class="project-tags" aria-label="Project tags" role="list">
+  <li class="project-tag project-tag--school">School Project</li>
+  <li class="project-tag project-tag--biomedical">Biomedical Devices</li>
+    <li class="project-tag project-tag--automation">Automation</li>
+  <li class="project-tag project-tag--engineering">Engineering</li>
+</ul>
+</article>
+</div>
+</div>
+</section>
+<!-- Work and teaching history. Update each entry with the role, dates, and contributions. -->
+<section id="experience">
+<div class="wrap">
+<h2>Professional Working Experience</h2>
+<article class="entry"><div><h3>SharkNinja</h3><p class="meta">January to July 2026</p></div><div><h3>Product Test Engineering Co-op</h3><p>Built custom in-house apps to help streamline testing workflows. Developed and validated digital twins, built electromechanical fixtures for repeatable screen testing, and worked with product and marketing teams to define test metrics.</p></div></article>
+<article class="entry"><div><h3>Volvo Group</h3><p class="meta">May to August 2024</p></div><div><h3>Data Science & Automation Intern</h3><p>Built automation tools for simulation preprocessing. Built data pipelines for processing simulation results.</p></div></article>
+<article class="entry"><div><h3>Volvo Group</h3><p class="meta">January to May 2024</p></div><div><h3>CAE Engineering Co-op </h3><p>Ran strength and durability analyses for Volvo and Mack Trucks, refined models using test signals, and built Python tooling for simulation and validation.</p></div></article>
+<article class="entry"><div><h3>Georgia Tech</h3><p class="meta">August 2022 to December 2026</p></div><div><h3> Head Graduate Teaching Assistant & Undergraduate Teaching Assistant</h3><p>Managed a team of 40 undergraduate teaching assistants to design and host a robotic competition for consisting of 350 students. Mentored students in rapid prototyping, programming robots and creating repeatable, effective test plans.</p></div></article>
+</div>
+</section>
+<section id="education" aria-labelledby="education-title">
+<div class="wrap">
+<h2 id="education-title">Education &amp; Technical Expertise</h2>
+<!-- Update degree details here. Skill categories and pills follow below. -->
+<div class="education-summary">
+  <h3>Georgia Institute of Technology</h3>
+  <dl class="degree-list">
+    <div>
+      <dt>M.S. in Mechanical Engineering</dt>
+      <dd>Data Automation and Robotics concentration</dd>
+    </div>
+    <div>
+      <dt>B.S. in Mechanical Engineering</dt>
+      <dd>French minor</dd>
+    </div>
+  </dl>
+</div>
+<div class="skills-grid">
+<div>
+  <h3>Programming</h3>
+  <ul class="skill-list" role="list">
+    <li>Python</li>
+    <li>C</li>
+    <li>C++</li>
+    <li>MATLAB</li>
+    <li>SQL</li>
+    <li>HTML</li>
+    <li>CSS</li>
+  </ul>
+</div>
+<div>
+  <h3>Data Science &amp; AI</h3>
+  <ul class="skill-list" role="list">
+    <li>NumPy</li>
+    <li>pandas</li>
+    <li>SciPy</li>
+    <li>scikit-learn</li>
+    <li>PyTorch</li>
+    <li>OpenCV</li>
+    <li>Matplotlib</li>
+  </ul>
+</div>
+<div>
+  <h3>Software Development &amp; Automation</h3>
+  <ul class="skill-list" role="list">
+    <li>Git</li>
+    <li>GitHub</li>
+    <li>API integration</li>
+    <li>Test Automation</li>
+    <li>Object-Oriented Programming</li>
+  </ul>
+</div>
+<div>
+  <h3>Mechanical Design</h3>
+  <ul class="skill-list" role="list">
+    <li>SolidWorks</li>
+    <li>CATIA V5</li>
+    <li>Fusion 360</li>
+    <li>GD&amp;T</li>
+    <li>Rapid Prototyping</li>
+    <li>DFM/DFA</li>
+  </ul>
+</div>
+<div>
+  <h3>Simulation &amp; CAE</h3>
+  <ul class="skill-list" role="list">
+    <li>ANSA</li>
+    <li>META</li>
+    <li>MSC Nastran</li>
+    <li>ANSYS</li>
+    <li>FEA</li>
+    <li>Digital Twins</li>
+    <li>Model Correlation</li>
+  </ul>
+</div>
+<div>
+  <h3>Robotics &amp; Embedded Systems</h3>
+  <ul class="skill-list" role="list">
+    <li>Arduino</li>
+    <li>STM32</li>
+    <li>UART</li>
+    <li>SPI</li>
+    <li>I2C</li>
+    <li>Sensor Integration</li>
+    <li>Control Systems</li>
+  </ul>
+</div>
+<div>
+  <h3>Testing &amp; Validation</h3>
+  <ul class="skill-list" role="list">
+    <li>Automated Data Acquisition</li>
+    <li>Hardware-Software Integration</li>
+    <li>Experimental Design</li>
+    <li>Test Fixture Development</li>
+    <li>Computer Vision Inspection</li>
+  </ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Add projects outside engineering here. Replace the placeholder with cards that link to their own article pages. -->
+<section id="projects" aria-labelledby="projects-title" hidden>
+<div class="wrap">
+<h2 id="projects-title">Projects</h2>
+<p class="intro">Projects outside engineering will appear here.</p>
+</div>
+</section>
+<!-- Update the email address in the mailto link and the LinkedIn URL here. The hero also links to LinkedIn. -->
+<section id="contact">
+<div class="wrap">
+<h2>Contact</h2>
+<p class="intro">I'm excited by opportunities at the intersection of technology, business, and innovation. Let's connect and explore what we can build together.</p>
+<div class="actions"><a class="button" href="mailto:gtran31@gatech.edu">Email me</a><a class="button" href="https://www.linkedin.com/in/giabao2104/">Connect on LinkedIn</a></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Gia Bao Tran</div></footer>
+<script src="work-filters.js"></script>
+</body>
+</html>
