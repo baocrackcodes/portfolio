@@ -20,12 +20,12 @@
 <header class="project-heading">
 <p class="eyebrow">Volvo Group Data Science and Automation Intern</p>
 <h1>Automating Preprocessing for Vehicle Dynamics Simulations</h1>
-<p class="intro">I automated the preprocessing workflow to set up vehicle dynamic simulations.</p>
+<p class="intro">I led this project from idea to rollout, securing approval and building a workflow that automated preprocessing for vehicle dynamics simulations.</p>
 </header>
 <section>
 <h2>Why model setup was the bottleneck</h2>
 <p>Heavy trucks come in many configurations because they need to operate under different loads, terrain, and maneuverability requirements. At Volvo Group, I worked on preprocessing for battery-electric vehicle steering simulations. Preparing a single variant manually took two to five hours, and a small error in component placement or setup could be hard to spot.</p>
-<div class="grid">
+<div class="grid project-figure-pair">
 <figure class="project-figure">
 <a href="media/steering-simulation/truck-variants.png"><img src="media/steering-simulation/truck-variants.png" width="646" height="271" loading="lazy" alt="Open full-size image: Table of vehicle configurations"></a>
 <figcaption>Axle arrangement, wheelbase, steering ratio, and suspension type can all vary across truck configurations.</figcaption>
@@ -35,6 +35,14 @@
 <figcaption>The starting CAD assembly supplies the geometry and component placement for the simulation model.</figcaption>
 </figure>
 </div>
+</section>
+<section>
+<h2>Leading the project from idea to rollout</h2>
+<p>I identified the bottleneck, pitched the solution, secured stakeholder approval, and led development and rollout.</p>
+<figure class="project-figure">
+<a href="media/steering-simulation/project-roadmap.png"><img src="media/steering-simulation/project-roadmap.png" width="1920" height="1080" loading="lazy" alt="Eight-step roadmap: consult the software provider, build a proof of concept, pitch the project, standardize inputs, analyze source files, generate model files, pilot the tool, and roll it out."></a>
+<figcaption>The eight-step roadmap from my technical presentation. Click to view it full size.</figcaption>
+</figure>
 </section>
 <section>
 <h2>Building the automated workflow</h2>
@@ -48,7 +56,7 @@
 <li><strong>Extract the parameters.</strong> Read the CAD metadata and organize the coordinates and component specifications in an intermediate structure.</li>
 <li><strong>Map and generate the model.</strong> Convert component coordinates into the simulation environment's coordinate system and write the parameters in the format the simulator expects.</li>
 </ol>
-<div class="grid">
+<div class="grid project-figure-pair">
 <figure class="project-figure">
 <a href="media/steering-simulation/configuration-selection.png"><img src="media/steering-simulation/configuration-selection.png" width="1070" height="712" loading="lazy" alt="Open full-size image: Sketch of truck and variant selections mapped to model IDs"></a>
 <figcaption>The truck and variant selection determines which model inputs the workflow retrieves.</figcaption>
@@ -62,7 +70,7 @@
 <a href="media/steering-simulation/cad-metadata.png"><img src="media/steering-simulation/cad-metadata.png" width="1346" height="444" loading="lazy" alt="Open full-size image: Rows and columns of source CAD metadata"></a>
 <figcaption>The metadata contains component identifiers and coordinate values that the workflow extracts.</figcaption>
 </figure>
-<div class="grid">
+<div class="grid project-figure-pair">
 <figure class="project-figure">
 <a href="media/steering-simulation/simulation-points.png"><img src="media/steering-simulation/simulation-points.png" width="636" height="674" loading="lazy" alt="Open full-size image: Reference points traced across the axle and steering assembly"></a>
 <figcaption>The mapped points give the simulator the locations it needs to position and connect components.</figcaption>
@@ -90,7 +98,7 @@
 <figcaption>Second spring configuration generated from the alternate input.</figcaption>
 </figure>
 </div>
-<div class="grid">
+<div class="grid project-figure-pair">
 <figure class="project-figure">
 <a href="media/steering-simulation/imported-axle.png"><img src="media/steering-simulation/imported-axle.png" width="591" height="570" loading="lazy" alt="Open full-size image: Front view of the imported axle with wheels and steering links"></a>
 <figcaption>The imported axle is shown in the simulation with the surrounding steering components.</figcaption>
@@ -107,7 +115,7 @@
 <p>Alongside the simulation work, I built a Python framework to retrieve, filter, and analyze more than 200 vehicle-generated data labels. I used pandas, NumPy, and SQL-based workflows to support reporting. The framework helped product owners examine component performance and investigate the root causes of issues.</p>
 <figure class="project-figure">
 <a href="media/steering-simulation/data-roadmap.png"><img src="media/steering-simulation/data-roadmap.png" width="1308" height="674" loading="lazy" alt="Open full-size image: Roadmap from data collection and modeling to analytics"></a>
-<figcaption>The presentation?s broader roadmap shows how simulation models and vehicle data could support later analytics.</figcaption>
+<figcaption>The presentations broader roadmap shows how simulation models and vehicle data could support later analytics.</figcaption>
 </figure>
 </section>
 </article>

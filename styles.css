@@ -19,6 +19,7 @@ nav a:hover{text-decoration:underline}
 .eyebrow,.meta{font: .875rem/1.5 ui-monospace,monospace;color:var(--accent)}
 .eyebrow{text-transform:uppercase;letter-spacing:.12em}
 h1,h2,h3,p{margin:0}
+p + p { margin-block-start: 1rem; }
 h1{font-size:clamp(3.3rem,10vw,8rem);line-height:1.02;letter-spacing:-.075em;margin:.55rem 0 1.25rem}
 h2{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.045em;line-height:1.12;margin-bottom:1.7rem}
 h3{font-size:1.35rem;line-height:1.25}
@@ -246,4 +247,16 @@ body:has(#static-preview:target) { animation: none; }
 .work-filter-status:empty { display: none; }
 @media (max-width: 34rem) {
   .work-filter-panel { inset-inline: 0 auto; }
+}
+
+/* Match the image frames in the steering simulation comparison. */
+.project-figure-pair .project-figure > a {
+  display: block;
+  aspect-ratio: 944 / 664;
+  border-radius: .4rem;
+  background: var(--panel);
+}
+.project-figure-pair .project-figure img {
+  height: 100%;
+  object-fit: contain;
 }
