@@ -37,10 +37,10 @@
 </section>
 <!-- Engineering highlights. Link each card title to its article in the projects folder. -->
 <!-- Copy or remove list items in each project-tags list to change that card's tags. -->
-<section id="work">
+<section id="work" data-work-filter>
 <div class="wrap">
 <div class="work-heading">
-<h2>Selected work</h2>
+<h2><span class="work-fireworks-title">Selected work<span class="work-fireworks" aria-hidden="true"><span></span><span></span><span></span></span></span></h2>
 <details class="work-filter" hidden>
 <summary aria-controls="work-filter-options">Filter by tag <span class="work-filter-count" hidden></span></summary>
 <div class="work-filter-panel" id="work-filter-options">
@@ -87,6 +87,16 @@
 </ul>
 </article>
 <article class="card">
+<p class="meta">Georgia Tech &middot; Lunar robotics</p>
+<h3><a href="projects/lunabotics-competition.html">Lunabotics Competition</a></h3>
+<p>Developed and tested regolith-handling concepts, including a side-evacuating bucket drum and a flexible auger.</p>
+<ul class="project-tags" aria-label="Project tags" role="list">
+  <li class="project-tag project-tag--school">School Project</li>
+  <li class="project-tag project-tag--robotics">Robotics</li>
+  <li class="project-tag project-tag--engineering">Engineering</li>
+</ul>
+</article>
+<article class="card">
 <p class="meta">Georgia Tech · Product design</p>
 <h3><a href="projects/sideklick.html">Sideklick: A pocket scanner for handwritten notes</a></h3>
 <p>Designed a pen-shaped scanner and companion app concept for capturing, organizing, and searching handwritten notes on physical paper/board.</p>
@@ -97,7 +107,7 @@
 </ul>
 </article>
 <article class="card">
-<p class="meta">Georgia Tech · Teaching Robotics</p>
+<p class="meta">Georgia Tech · Teaching robotics</p>
 <h3><a href="projects/robotics-head-graduate-teaching-assistant.html">Robotics Head Graduate Teaching Assistant</a></h3>
 <p>Led 40 undergraduate teaching assistants in designing and running a robotics competition for 350 students. Mentored students in prototyping, robot programming, and test planning.</p>
 <ul class="project-tags" aria-label="Project tags" role="list">
@@ -106,7 +116,7 @@
 </ul>
 </article>
 <article class="card">
-<p class="meta">Georgia Tech · Robotics Competition</p>
+<p class="meta">Georgia Tech · Robotics competition</p>
 <h3><a href="projects/me2110-robotics-competition.html">ME 2110 Robotics Competition</a></h3>
 <p>Designed and built an autonomous competition robot that got top 4 in the competition.</p>
 <ul class="project-tags" aria-label="Project tags" role="list">
@@ -141,24 +151,47 @@
 </div>
 </section>
 <!-- Work and teaching history. Update each entry with the role, dates, and contributions. -->
-<section id="creative-work" aria-labelledby="creative-work-title">
+<section id="creative-work" aria-labelledby="creative-work-title" data-work-filter>
 <div class="wrap">
-<h2 id="creative-work-title">Creative Work</h2>
+<div class="work-heading">
+<h2 id="creative-work-title"><span class="creative-bloom">Creative Work<span class="creative-flowers" aria-hidden="true"><span></span><span></span><span></span><span></span></span></span></h2>
+<details class="work-filter" hidden>
+<summary aria-controls="creative-filter-options">Filter by tag <span class="work-filter-count" hidden></span></summary>
+<div class="work-filter-panel" id="creative-filter-options">
+<fieldset>
+<legend>Show projects matching any selected tag</legend>
+<div class="work-filter-options"></div>
+</fieldset>
+<button type="button" class="work-filter-clear" disabled>Clear filters</button>
+</div>
+</details>
+</div>
+<p class="work-filter-status" role="status"></p>
 <div class="grid">
 <article class="card">
-<p class="meta">Ho Chi Minh City ? February 2019</p>
+<p class="meta">Event planning</p>
 <h3><a href="projects/gin-saigon-2019.html">Global Issues Network (GIN) Conference Saigon 2019</a></h3>
 <p>Helped plan and run a three-day student conference for 12 schools, coordinating school outreach, student programming, and backstage operations.</p>
+<ul class="project-tags" aria-label="Project tags" role="list">
+  <li class="project-tag project-tag--event">Event Planning</li>
+</ul>
 </article>
 <article class="card">
 <p class="meta">Event planning</p>
-<h3><a href="projects/gin-saigon-2020.html">GIN Conference 2020</a></h3>
-<p>The 2020 GIN Saigon planning materials describe student-led workshops and a service fair under the theme Vision for Change.</p>
+<h3><a href="projects/gin-saigon-2020.html">Global Issues Network (GIN) Conference Saigon 2020</a></h3>
+<p>A planned expansion of the 2019 student conference, with 20 issue groups, workshops, and a service fair. The event was canceled due to COVID-19.</p>
+<ul class="project-tags" aria-label="Project tags" role="list">
+  <li class="project-tag project-tag--event">Event Planning</li>
+</ul>
 </article>
 <article class="card">
-<p class="meta">Creative project</p>
+<p class="meta">Charity work</p>
 <h3><a href="projects/saigonese-supporters.html">Saigonese Supporters</a></h3>
-<p>Project details coming soon.</p>
+<p>Helped start a charity in Saigon in 2020 and organized fundraisers, birthday parties, flood relief donations, and food distribution.</p>
+<ul class="project-tags" aria-label="Project tags" role="list">
+  <li class="project-tag project-tag--charity">Charity Work</li>
+  <li class="project-tag project-tag--event">Event Planning</li>
+</ul>
 </article>
 <!-- Copy this card template to add another creative project.
 <article class="card">

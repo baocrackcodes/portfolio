@@ -260,3 +260,92 @@ body:has(#static-preview:target) { animation: none; }
   height: 100%;
   object-fit: contain;
 }
+
+.project-tag--event { background: #414365; color: #ebe7ff; }
+.project-tag--charity { background: #523b49; color: #f9e1ed; }
+
+/* Decorative flowers at the Creative Work heading. */
+.creative-bloom { position: relative; display: inline-block; }
+.creative-flowers { position: absolute; inset: 0; pointer-events: none; }
+.creative-flowers > span {
+  position: absolute;
+  top: var(--flower-y);
+  left: var(--flower-x);
+  width: .42em;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle at 50% 50%, #f2ef38 0 11%, transparent 13%),
+    radial-gradient(ellipse at 50% 25%, var(--petal) 0 18%, transparent 20%),
+    radial-gradient(ellipse at 75% 45%, var(--petal) 0 18%, transparent 20%),
+    radial-gradient(ellipse at 65% 72%, var(--petal) 0 18%, transparent 20%),
+    radial-gradient(ellipse at 35% 72%, var(--petal) 0 18%, transparent 20%),
+    radial-gradient(ellipse at 25% 45%, var(--petal) 0 18%, transparent 20%);
+  opacity: .95;
+  transform: translate(-50%, -50%) rotate(var(--flower-turn));
+}
+.creative-flowers > span:nth-child(1) { --flower-x: 13%; --flower-y: 13%; --petal: #e8a6ba; --flower-turn: -18deg; }
+.creative-flowers > span:nth-child(2) { --flower-x: 40%; --flower-y: 0%; --petal: #dcc5f2; --flower-turn: 24deg; width: .31em; }
+.creative-flowers > span:nth-child(3) { --flower-x: 72%; --flower-y: 14%; --petal: #edc492; --flower-turn: -12deg; width: .36em; }
+.creative-flowers > span:nth-child(4) { --flower-x: 98%; --flower-y: 5%; --petal: #e8a6ba; --flower-turn: 30deg; }
+@keyframes creative-flower-bloom {
+  from { opacity: 0; transform: translate(-50%, 15%) rotate(-35deg) scale(.08); }
+  72% { opacity: 1; transform: translate(-50%, -54%) rotate(var(--flower-turn)) scale(1.13); }
+  to { opacity: .95; transform: translate(-50%, -50%) rotate(var(--flower-turn)) scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .creative-bloom { view-timeline-name: --creative-heading; }
+    .creative-flowers > span {
+      animation: creative-flower-bloom 1s ease-out both;
+      animation-timeline: --creative-heading;
+      animation-range: entry 5% entry 100%;
+    }
+    .creative-flowers > span:nth-child(even) { animation-range: entry 25% entry 100%; }
+  }
+  @supports not (animation-timeline: view()) {
+    .creative-bloom:hover .creative-flowers > span {
+      animation: creative-flower-bloom .65s ease-out both;
+    }
+  }
+}
+
+/* Decorative bursts at the Selected work heading. */
+.work-fireworks-title { position: relative; display: inline-block; }
+.work-fireworks { position: absolute; inset: 0; pointer-events: none; }
+.work-fireworks > span {
+  position: absolute;
+  inset-inline-start: var(--burst-x);
+  inset-block-start: var(--burst-y);
+  width: .52em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 12deg, var(--spark) 0 6deg, transparent 6deg 45deg);
+  mask-image: radial-gradient(circle, transparent 0 28%, #000 32% 62%, transparent 71%);
+  opacity: .85;
+  transform: translate(-50%, -50%) rotate(var(--burst-turn));
+}
+.work-fireworks > span:nth-child(1) { --burst-x: 12%; --burst-y: 0%; --spark: #f2ef38; --burst-turn: -20deg; }
+.work-fireworks > span:nth-child(2) { --burst-x: 54%; --burst-y: -6%; --spark: #b8cfff; --burst-turn: 20deg; width: .36em; }
+.work-fireworks > span:nth-child(3) { --burst-x: 93%; --burst-y: 1%; --spark: #efb69d; --burst-turn: 34deg; }
+@keyframes selected-work-burst {
+  from { opacity: 0; transform: translate(-50%, 15%) scale(.1); }
+  65% { opacity: 1; transform: translate(-50%, -53%) rotate(var(--burst-turn)) scale(1.2); }
+  to { opacity: .85; transform: translate(-50%, -50%) rotate(var(--burst-turn)) scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .work-fireworks-title { view-timeline-name: --selected-work-heading; }
+    .work-fireworks > span {
+      animation: selected-work-burst 1s ease-out both;
+      animation-timeline: --selected-work-heading;
+      animation-range: entry 5% entry 85%;
+    }
+    .work-fireworks > span:nth-child(2) { animation-range: entry 20% entry 95%; }
+    .work-fireworks > span:nth-child(3) { animation-range: entry 35% entry 100%; }
+  }
+  @supports not (animation-timeline: view()) {
+    .work-fireworks-title:hover .work-fireworks > span {
+      animation: selected-work-burst .65s ease-out both;
+    }
+  }
+}

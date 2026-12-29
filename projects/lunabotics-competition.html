@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Concept selection and proof-of-concept testing for lunar regolith handling in Georgia Tech ME 6102.">
+<title>Lunabotics Competition | Gia Bao Tran</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<nav class="wrap" aria-label="Main navigation">
+<a href="../index.html#work"><span aria-hidden="true">&larr;</span> Back to selected work</a>
+<a class="brand" href="../index.html">Gia Bao Tran</a>
+</nav>
+</header>
+<main id="main">
+<article class="wrap project-article">
+<header class="project-heading">
+<p class="eyebrow">Georgia Tech &middot; ME 6102 &middot; December 2026</p>
+<h1>Lunabotics Competition</h1>
+<p class="intro">Our team developed and bench-tested concepts for a rover designed to move simulated lunar soil and build protective berms. I contributed to the engineering requirements, weighted concept selection, and throughput analysis.</p>
+</header>
+<section>
+<h2>Choosing what to prototype</h2>
+<p>We used the NASA Lunabotics challenge as the design brief. The rover concept had to excavate, transport, and deposit regolith while fitting within tight size and mass limits. Our team used 125 kg/h as a competitive transfer target to compare options.</p>
+<p>I helped translate the design needs into engineering criteria, benchmark existing approaches, and score ten concepts in a weighted selection matrix. A side-evacuating bucket drum ranked highest at 4.30 out of 5. A ground-bridging conveyor and a deployable flexible auger rounded out the top three. These were concept scores based on engineering estimates.</p>
+</section>
+<section>
+<h2>Side-evacuating bucket drum</h2>
+<p>A conventional bucket drum unloads gradually by reversing rotation. We tested a side-door concept so the drum could empty more directly into a concentrated pile. My analysis compared continuous side discharge with a batch trapdoor cycle and translated the target into about 42 g per revolution at 50 rpm.</p>
+<div class="grid project-figure-pair">
+<figure class="project-figure">
+<a href="media/lunabotics/bucket-drum-cad.png"><img src="media/lunabotics/bucket-drum-cad.png" width="784" height="733" loading="lazy" alt="CAD model of the modified bucket drum with a side door"></a>
+<figcaption>The modified drum adds a side outlet so material can exit in a concentrated pile when the drum is tilted.</figcaption>
+</figure>
+<figure class="project-figure">
+<a href="media/lunabotics/compliant-door-prototype.jpg"><img src="media/lunabotics/compliant-door-prototype.jpg" width="1676" height="1323" loading="lazy" alt="Physical prototype of the compliant side-door mechanism"></a>
+<figcaption>The printed proof of concept used spring-loaded flaps intended to stay closed while digging and open under the weight of the material during discharge.</figcaption>
+</figure>
+</div>
+<p>In the sand demonstration, side discharge emptied visibly faster and produced a more concentrated pile. The comparison was qualitative. A timed mass-flow test would be needed to quantify the improvement and check for clogging or dust-related wear.</p>
+<div class="grid project-figure-pair">
+<figure class="project-figure">
+<a href="media/lunabotics/drum-conventional-discharge.jpg"><img src="media/lunabotics/drum-conventional-discharge.jpg" width="1024" height="1040" loading="lazy" alt="Red printed bucket drum shedding sand through its perimeter"></a>
+<figcaption>Conventional discharge lets sand fall gradually through the drum openings.</figcaption>
+</figure>
+<figure class="project-figure">
+<a href="media/lunabotics/drum-side-discharge.jpg"><img src="media/lunabotics/drum-side-discharge.jpg" width="704" height="929" loading="lazy" alt="Red printed bucket drum tilted with sand falling from its side opening"></a>
+<figcaption>Side-door discharge lets sand fall directly beneath the tilted drum.</figcaption>
+</figure>
+</div>
+<figure class="project-figure">
+<video class="project-video" controls playsinline preload="none" aria-label="Bucket drum simulation" aria-describedby="bucket-drum-simulation-caption">
+<source src="media/lunabotics/bucket-test.mp4" type="video/mp4">
+</video>
+<figcaption id="bucket-drum-simulation-caption">The simulation shows the rotating bucket drum picking up particles from a granular bed. <a href="media/lunabotics/bucket-test.mp4" download>Download the video</a>.</figcaption>
+</figure>
+</section>
+<section>
+<h2>Flexible auger proof of concept</h2>
+<p>A flexible auger could coil for storage and extend to move material. The team compared a cored TPU auger and a coreless steel spring using granular-flow simulation and a hand-cranked sand rig. Bench tests estimated flow from how quickly the hopper emptied.</p>
+<figure class="project-figure">
+<a href="media/lunabotics/auger-test-rig.png"><img src="media/lunabotics/auger-test-rig.png" width="624" height="407" loading="lazy" alt="Exploded CAD view of the auger bench test rig"></a>
+<figcaption>The test fixture used a hopper, a rotating core, and a hand crank to compare the two auger designs.</figcaption>
+</figure>
+<h3>Bench test results</h3>
+<p>At the same normalized speed of 100 rpm, the cored TPU auger moved an estimated 0.0337 cubic meters per hour, compared with 0.0226 for the coreless steel spring. Using an assumed regolith density of 1,400 kg/m?, those rates correspond to about 47 and 32 kg/h. The TPU design moved roughly 49% more material at the same normalized speed.</p>
+<p>Extrapolating linearly, the report estimated that reaching 125 kg/h would require roughly 265 rpm for the TPU auger and 395 rpm for the spring. The test used short sand batches and measured hopper depletion. Some sand stayed in the tube, so hopper depletion could overstate what reached the collector. Those speeds remain estimates for a future continuous-feed test.</p>
+<p>Both designs could coil into a loop for storage. The steel spring showed no visible wear, while the TPU auger tore and eventually broke after seven trials. Sand also got into the rig's rotating interfaces, increasing friction and making hand-cranked speeds harder to hold constant.</p>
+<h3>What the simulation predicted</h3>
+<p>In LIGGGHTS, both auger geometries conveyed the supplied 125 kg/h at 500 rpm without backing up. The coreless design experienced more than twice the reaction torque of the cored design in the model. The bench test did not measure torque or power, so this comparison remains a simulation result.</p>
+<figure class="project-figure">
+<a href="media/lunabotics/auger-sand-blocking-disk.jpg"><img src="media/lunabotics/auger-sand-blocking-disk.jpg" width="1960" height="1706" loading="lazy" alt="Printed disk with a square center opening and tape around the rim"></a>
+<figcaption>This printed disk was added to limit sand entering the TPU auger's rotating interface.</figcaption>
+</figure>
+<div class="grid project-figure-pair">
+<figure class="project-figure">
+<a href="media/lunabotics/coiled-tpu-auger.jpg"><img src="media/lunabotics/coiled-tpu-auger.jpg" width="1206" height="1317" loading="lazy" alt="Black TPU auger bent into a loop"></a>
+<figcaption>Cored TPU prototype bent into a loop to check whether it could coil for storage.</figcaption>
+</figure>
+<figure class="project-figure">
+<a href="media/lunabotics/coiled-steel-auger.jpg"><img src="media/lunabotics/coiled-steel-auger.jpg" width="1206" height="1540" loading="lazy" alt="Steel spring auger held in a loop"></a>
+<figcaption>Coreless steel spring prototype during the same flexibility check.</figcaption>
+</figure>
+</div>
+<figure class="project-figure">
+<video class="project-video" controls playsinline preload="none" aria-label="Flexible auger simulation" aria-describedby="flexible-auger-simulation-caption">
+<source src="media/lunabotics/auger-test-video.mp4" type="video/mp4">
+</video>
+<figcaption id="flexible-auger-simulation-caption">The simulation shows particles entering the auger, moving through the tube, and discharging at the far end. <a href="media/lunabotics/auger-test-video.mp4" download>Download the video</a>.</figcaption>
+</figure>
+</section>
+<section>
+<h2>What the tests established</h2>
+<p>The side door showed a more direct discharge path in a qualitative demonstration. A timed test that weighs the discharged sand would quantify that advantage. For the auger, TPU showed better flow at the normalized speed, while the steel spring held up better to wear. The next test would use a sealed, motor-driven rig and continuous feed to measure discharge, torque, and durability together.</p>
+</section>
+</article>
+</main>
+<footer>
+<nav class="wrap" aria-label="Footer navigation">
+<a href="../index.html#work"><span aria-hidden="true">&larr;</span> Back to selected work</a>
+<a class="brand" href="../index.html">Gia Bao Tran</a>
+</nav>
+</footer>
+</body>
+</html>
