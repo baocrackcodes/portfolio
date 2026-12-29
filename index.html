@@ -29,7 +29,7 @@
 <p class="eyebrow">Hello, I am</p>
 <h1 id="home-title" class="hero-name">Gia Bao Tran<span class="hero-suns" aria-hidden="true"><span>&#9728;&#65039;</span><span>&#9728;&#65039;</span><span>&#9728;&#65039;</span></span></h1>
 <p class="intro">I bridge the gap between technical capabilities and real-world needs, building solutions that improve workflows and deliver meaningful value.</p>
-<div class="actions"><a class="button" href="#work">My Technical Work</a><a class="button" href="#creative-work">My Community Work</a><a class="button" href="https://www.linkedin.com/in/giabao2104/">LinkedIn</a></div>
+<div class="actions"><a class="button" href="#work">My Technical Work</a><a class="button" href="#creative-work">My Community Work</a><a class="button" href="#business-inquiry">Get in contact with me</a><a class="button" href="https://www.linkedin.com/in/giabao2104/">LinkedIn</a></div>
 </div>
 <!-- Keep portrait.jpg beside index.html so the image loads with the site. -->
 <div class="portrait"><img src="portrait.jpg" alt="Gia Bao Tran"></div>
@@ -311,16 +311,34 @@
 </div>
 </div>
 </section>
-<!-- Update the email address in the mailto link and the LinkedIn URL here. The hero also links to LinkedIn. -->
+<!-- Update the LinkedIn URL here. The hero also links to LinkedIn. -->
 <section id="contact">
 <div class="wrap">
 <h2>Contact</h2>
 <p class="intro">I'm excited by opportunities at the intersection of technology, business, and innovation. Let's connect and explore what we can build together.</p>
-<div class="actions"><a class="button" href="mailto:gtran31@gatech.edu">Email me</a><a class="button" href="https://www.linkedin.com/in/giabao2104/">Connect on LinkedIn</a></div>
+<div class="actions"><a class="button" href="https://www.linkedin.com/in/giabao2104/">Connect on LinkedIn</a></div>
+<form class="contact-note card" id="business-inquiry" action="https://formspree.io/f/mljnzpdy" method="post" aria-labelledby="business-inquiry-title">
+  <h3 id="business-inquiry-title">Leave me a note</h3>
+  <div class="contact-note-field">
+    <label for="contact-name">Name (optional)</label>
+    <input id="contact-name" name="name" type="text" autocomplete="name">
+  </div>
+  <div class="contact-note-field">
+    <label for="contact-email">Reply email (required)</label>
+    <input id="contact-email" name="email" type="email" autocomplete="email" required>
+  </div>
+  <div class="contact-note-field">
+    <label for="contact-message">Business inquiry (required)</label>
+    <textarea id="contact-message" name="message" rows="5" required></textarea>
+  </div>
+  <button type="submit" class="button">Send</button>
+  <p class="contact-note-status" role="status"></p>
+</form>
 </div>
 </section>
 </main>
 <footer><div class="wrap">Gia Bao Tran</div></footer>
 <script src="work-filters.js"></script>
+<script src="contact-note.js"></script>
 </body>
 </html>

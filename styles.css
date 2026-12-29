@@ -374,3 +374,26 @@ body:has(#static-preview:target) { animation: none; }
   .hero-suns > span { animation: hero-sun-pop .65s ease-out var(--sun-delay) both; }
 }
 .hero .actions { gap: .75rem; }
+
+.contact-note {
+  width: min(100%, 36rem);
+  margin-top: 2rem;
+}
+.contact-note-field {
+  display: grid;
+  gap: .35rem;
+  margin-block: 1rem;
+}
+.contact-note input,
+.contact-note textarea {
+  width: 100%;
+  padding: .65rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.contact-note textarea { resize: vertical; }
+.contact-note .button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.contact-note :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
