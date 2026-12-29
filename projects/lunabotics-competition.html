@@ -52,10 +52,10 @@
 </figure>
 </div>
 <figure class="project-figure">
-<video class="project-video" controls playsinline preload="none" aria-label="Bucket drum simulation" aria-describedby="bucket-drum-simulation-caption">
+<video class="project-video" controls playsinline preload="none" width="1920" height="1080" aria-label="Bucket drum simulation" aria-describedby="bucket-test-caption">
 <source src="media/lunabotics/bucket-test.mp4" type="video/mp4">
 </video>
-<figcaption id="bucket-drum-simulation-caption">The simulation shows the rotating bucket drum picking up particles from a granular bed. <a href="media/lunabotics/bucket-test.mp4" download>Download the video</a>.</figcaption>
+<figcaption id="bucket-test-caption">The simulation shows the rotating bucket drum picking up particles from a granular bed. <a href="media/lunabotics/bucket-test.mp4" download>Download the video</a>.</figcaption>
 </figure>
 </section>
 <section>
@@ -66,11 +66,17 @@
 <figcaption>The test fixture used a hopper, a rotating core, and a hand crank to compare the two auger designs.</figcaption>
 </figure>
 <h3>Bench test results</h3>
-<p>At the same normalized speed of 100 rpm, the cored TPU auger moved an estimated 0.0337 cubic meters per hour, compared with 0.0226 for the coreless steel spring. Using an assumed regolith density of 1,400 kg/m?, those rates correspond to about 47 and 32 kg/h. The TPU design moved roughly 49% more material at the same normalized speed.</p>
-<p>Extrapolating linearly, the report estimated that reaching 125 kg/h would require roughly 265 rpm for the TPU auger and 395 rpm for the spring. The test used short sand batches and measured hopper depletion. Some sand stayed in the tube, so hopper depletion could overstate what reached the collector. Those speeds remain estimates for a future continuous-feed test.</p>
-<p>Both designs could coil into a loop for storage. The steel spring showed no visible wear, while the TPU auger tore and eventually broke after seven trials. Sand also got into the rig's rotating interfaces, increasing friction and making hand-cranked speeds harder to hold constant.</p>
+<p>At a normalized speed of 100 rpm, the cored TPU auger moved an estimated 0.0337 cubic meters per hour, compared with 0.0226 for the coreless steel spring. Using an assumed regolith density of 1,400 kg/m?, those rates correspond to about 47 and 32 kg/h. The TPU auger moved roughly 49% more material at the same normalized speed.</p>
+<p>The report extrapolated that reaching 125 kg/h would require about 265 rpm for the TPU auger and 395 rpm for the spring. The bench test measured how quickly short batches of sand left the hopper. Some sand stayed in the tube, so hopper depletion could overstate how much reached the collector. A continuous-feed test that measures discharge directly would help verify those projections.</p>
+<p>Both augers could coil into a loop for storage. The steel spring showed no visible wear, while the TPU auger tore and broke after seven trials. Sand entering the rotating interfaces also increased friction, making the hand-cranked speed harder to keep consistent.</p>
 <h3>What the simulation predicted</h3>
-<p>In LIGGGHTS, both auger geometries conveyed the supplied 125 kg/h at 500 rpm without backing up. The coreless design experienced more than twice the reaction torque of the cored design in the model. The bench test did not measure torque or power, so this comparison remains a simulation result.</p>
+<p>In LIGGGHTS, both auger geometries conveyed the supplied 125 kg/h at 500 rpm without backing up. The model predicted more than twice as much reaction torque for the coreless design as for the cored design. The physical tests did not measure torque or power.</p>
+<figure class="project-figure">
+<video class="project-video" controls playsinline preload="none" width="1920" height="1080" aria-label="Flexible auger simulation" aria-describedby="auger-test-video-caption">
+<source src="media/lunabotics/auger-test-video.mp4" type="video/mp4">
+</video>
+<figcaption id="auger-test-video-caption">The simulation shows particles entering the auger, moving through the tube, and discharging at the far end. <a href="media/lunabotics/auger-test-video.mp4" download>Download the video</a>.</figcaption>
+</figure>
 <figure class="project-figure">
 <a href="media/lunabotics/auger-sand-blocking-disk.jpg"><img src="media/lunabotics/auger-sand-blocking-disk.jpg" width="1960" height="1706" loading="lazy" alt="Printed disk with a square center opening and tape around the rim"></a>
 <figcaption>This printed disk was added to limit sand entering the TPU auger's rotating interface.</figcaption>
@@ -85,16 +91,10 @@
 <figcaption>Coreless steel spring prototype during the same flexibility check.</figcaption>
 </figure>
 </div>
-<figure class="project-figure">
-<video class="project-video" controls playsinline preload="none" aria-label="Flexible auger simulation" aria-describedby="flexible-auger-simulation-caption">
-<source src="media/lunabotics/auger-test-video.mp4" type="video/mp4">
-</video>
-<figcaption id="flexible-auger-simulation-caption">The simulation shows particles entering the auger, moving through the tube, and discharging at the far end. <a href="media/lunabotics/auger-test-video.mp4" download>Download the video</a>.</figcaption>
-</figure>
 </section>
 <section>
 <h2>What the tests established</h2>
-<p>The side door showed a more direct discharge path in a qualitative demonstration. A timed test that weighs the discharged sand would quantify that advantage. For the auger, TPU showed better flow at the normalized speed, while the steel spring held up better to wear. The next test would use a sealed, motor-driven rig and continuous feed to measure discharge, torque, and durability together.</p>
+<p>The side door produced a more concentrated pile during the qualitative demonstration. A timed test that weighs the discharged sand would show how much faster it empties. The TPU auger showed better estimated flow, while the steel spring held up better to wear. A sealed, motor-driven rig with continuous feed would let the team measure discharge, torque, and durability together.</p>
 </section>
 </article>
 </main>

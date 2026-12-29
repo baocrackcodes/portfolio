@@ -349,3 +349,28 @@ body:has(#static-preview:target) { animation: none; }
     }
   }
 }
+
+/* Decorative sun emojis around the homepage name. */
+.hero-name { position: relative; }
+.hero-suns { position: absolute; inset: 0; pointer-events: none; }
+.hero-suns > span {
+  position: absolute;
+  left: var(--sun-x);
+  top: var(--sun-y);
+  font-size: var(--sun-size);
+  line-height: 1;
+  letter-spacing: normal;
+  transform: translate(-50%, -60%);
+}
+.hero-suns > span:nth-child(1) { --sun-x: 9%; --sun-y: 4%; --sun-size: .22em; --sun-delay: .1s; }
+.hero-suns > span:nth-child(2) { --sun-x: 50%; --sun-y: -3%; --sun-size: .16em; --sun-delay: .22s; }
+.hero-suns > span:nth-child(3) { --sun-x: 85%; --sun-y: 6%; --sun-size: .2em; --sun-delay: .34s; }
+@keyframes hero-sun-pop {
+  from { opacity: 0; transform: translate(-50%, 10%) rotate(-25deg) scale(.2); }
+  72% { opacity: 1; transform: translate(-50%, -65%) rotate(10deg) scale(1.13); }
+  to { opacity: 1; transform: translate(-50%, -60%) scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-suns > span { animation: hero-sun-pop .65s ease-out var(--sun-delay) both; }
+}
+.hero .actions { gap: .75rem; }
