@@ -27,6 +27,7 @@
 <div class="wrap hero-layout">
 <div>
 <p class="eyebrow">Hello, I am</p>
+<!-- Version 1 places three suns above the name. Add hero-suns-v2 to try Version 2. -->
 <h1 id="home-title" class="hero-name">Gia Bao Tran<span class="hero-suns" aria-hidden="true"><span>&#9728;&#65039;</span><span>&#9728;&#65039;</span><span>&#9728;&#65039;</span></span></h1>
 <p class="intro">I bridge the gap between technical capabilities and real-world needs, building solutions that improve workflows and deliver meaningful value.</p>
 <div class="actions"><a class="button" href="#work">My Technical Work</a><a class="button" href="#creative-work">My Community Work</a><a class="button" href="#business-inquiry">Get in contact with me</a><a class="button" href="https://www.linkedin.com/in/giabao2104/">LinkedIn</a></div>
@@ -340,5 +341,18 @@
 <footer><div class="wrap"></div></footer>
 <script src="work-filters.js"></script>
 <script src="contact-note.js"></script>
+<script>
+  const fireworks = document.querySelector('.work-fireworks');
+  if ('IntersectionObserver' in window) {
+    const fireworksObserver = new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      fireworks.classList.add('is-launched');
+      observer.disconnect();
+    });
+    fireworksObserver.observe(fireworks.parentElement);
+  } else {
+    fireworks.classList.add('is-launched');
+  }
+</script>
 </body>
 </html>

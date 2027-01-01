@@ -318,35 +318,47 @@ body:has(#static-preview:target) { animation: none; }
   inset-block-start: var(--burst-y);
   width: .52em;
   aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.work-fireworks > span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
   background: repeating-conic-gradient(from 12deg, var(--spark) 0 6deg, transparent 6deg 45deg);
   mask-image: radial-gradient(circle, transparent 0 28%, #000 32% 62%, transparent 71%);
   opacity: .85;
-  transform: translate(-50%, -50%) rotate(var(--burst-turn));
+  transform: rotate(var(--burst-turn));
 }
 .work-fireworks > span:nth-child(1) { --burst-x: 12%; --burst-y: 0%; --spark: #f2ef38; --burst-turn: -20deg; }
 .work-fireworks > span:nth-child(2) { --burst-x: 54%; --burst-y: -6%; --spark: #b8cfff; --burst-turn: 20deg; width: .36em; }
 .work-fireworks > span:nth-child(3) { --burst-x: 93%; --burst-y: 1%; --spark: #efb69d; --burst-turn: 34deg; }
-@keyframes selected-work-burst {
-  from { opacity: 0; transform: translate(-50%, 15%) scale(.1); }
-  65% { opacity: 1; transform: translate(-50%, -53%) rotate(var(--burst-turn)) scale(1.2); }
-  to { opacity: .85; transform: translate(-50%, -50%) rotate(var(--burst-turn)) scale(1); }
+@keyframes selected-work-launch {
+  0% { opacity: 0; transform: translate(-50%, .85em); }
+  10% { opacity: 1; }
+  40% { opacity: 1; transform: translate(-50%, 0); }
+  45%, 100% { opacity: 0; transform: translate(-50%, 0); }
+}
+@keyframes selected-work-explode {
+  0%, 40% { opacity: 0; scale: .1; }
+  45% { opacity: 1; scale: .35; }
+  72% { opacity: 1; scale: 1.25; }
+  100% { opacity: .85; scale: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .work-fireworks-title { view-timeline-name: --selected-work-heading; }
-    .work-fireworks > span {
-      animation: selected-work-burst 1s ease-out both;
-      animation-timeline: --selected-work-heading;
-      animation-range: entry 5% entry 85%;
-    }
-    .work-fireworks > span:nth-child(2) { animation-range: entry 20% entry 95%; }
-    .work-fireworks > span:nth-child(3) { animation-range: entry 35% entry 100%; }
+  .work-fireworks.is-launched > span::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: .05em;
+    height: .25em;
+    border-radius: 100%;
+    background: linear-gradient(var(--spark), transparent);
+    animation: selected-work-launch 1s ease-out both;
   }
-  @supports not (animation-timeline: view()) {
-    .work-fireworks-title:hover .work-fireworks > span {
-      animation: selected-work-burst .65s ease-out both;
-    }
+  .work-fireworks.is-launched > span::after {
+    animation: selected-work-explode 1s ease-out both;
   }
 }
 
@@ -370,10 +382,32 @@ body:has(#static-preview:target) { animation: none; }
   72% { opacity: 1; transform: translate(-50%, -65%) rotate(10deg) scale(1.13); }
   to { opacity: 1; transform: translate(-50%, -60%) scale(1); }
 }
+@keyframes hero-sun-spin {
+  from { transform: translate(-50%, -60%) rotate(0turn); }
+  to { transform: translate(-50%, -60%) rotate(1turn); }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .hero-suns > span { animation: hero-sun-pop .65s ease-out var(--sun-delay) both; }
+  .hero-suns > span {
+    animation:
+      hero-sun-pop .65s ease-out var(--sun-delay) both,
+      hero-sun-spin 10s linear calc(var(--sun-delay) + .65s) infinite;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-suns > span {
+    pointer-events: auto;
+    translate: 0 0;
+    transition: translate .2s ease-out;
+  }
+  .hero-suns > span:hover { translate: 3px -4px; }
 }
 .hero .actions { gap: .75rem; }
+
+/* Version 2 clusters three suns in a rising arc above the name. */
+.hero-suns-v2 .hero-suns > span:nth-child(1) { --sun-x: 64%; --sun-y: 5%; --sun-size: .12em; }
+.hero-suns-v2 .hero-suns > span:nth-child(2) { --sun-x: 74%; --sun-y: -9%; --sun-size: .22em; }
+.hero-suns-v2 .hero-suns > span:nth-child(3) { --sun-x: 85%; --sun-y: -15%; --sun-size: .15em; }
+
 
 .contact-note {
   width: min(100%, 36rem);
