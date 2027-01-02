@@ -527,6 +527,12 @@ body:has(#static-preview:target) { animation: none; }
   background: var(--accent);
   color: var(--bg);
 }
+.hero-work-links .hero-writing-placeholder {
+  font: inherit;
+  font-weight: 700;
+  background: transparent;
+  color: var(--accent);
+}
 .hero-contact-links {
   display: flex;
   flex-wrap: wrap;
@@ -541,12 +547,15 @@ body:has(#static-preview:target) { animation: none; }
   text-decoration: none;
 }
 .hero-contact-links a:hover { text-decoration: underline; }
-@media (min-width: 76rem) {
-  .hero-contact-links { column-gap: .85rem; }
-  .hero-contact-links a + a::before {
+.hero-social-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+@media (min-width: 64rem) {
+  .hero-social-links::before {
     content: "";
-    height: 1.1em;
-    margin-inline-end: .5rem;
+    height: 1.3em;
     border-inline-start: 1px solid var(--line);
   }
 }
