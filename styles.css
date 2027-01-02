@@ -509,7 +509,47 @@ body:has(#static-preview:target) { animation: none; }
   }
   .hero-suns > span:hover { translate: 3px -4px; }
 }
-.hero .actions { gap: .75rem; }
+.hero-work-links { gap: .75rem; }
+.hero-work-links .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .9rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: .2rem;
+}
+.hero-work-links .hero-work-secondary {
+  background: transparent;
+  color: var(--accent);
+}
+.hero-work-secondary:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+.hero-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.25rem;
+  margin-top: .9rem;
+}
+.hero-contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+.hero-contact-links a:hover { text-decoration: underline; }
+@media (min-width: 76rem) {
+  .hero-contact-links { column-gap: .85rem; }
+  .hero-contact-links a + a::before {
+    content: "";
+    height: 1.1em;
+    margin-inline-end: .5rem;
+    border-inline-start: 1px solid var(--line);
+  }
+}
 
 /* Version 2 clusters three suns in a rising arc above the name. */
 .hero-suns-v2 .hero-suns > span:nth-child(1) { --sun-x: 64%; --sun-y: 5%; --sun-size: .12em; }
