@@ -17,6 +17,28 @@ nav a{text-decoration:none}
 nav a:hover{text-decoration:underline}
 .brand{font-weight:740;color:var(--ink)}
 
+.site-ribbon {
+  background: rgba(31, 42, 68, .94);
+  backdrop-filter: blur(12px);
+}
+.site-ribbon nav { justify-content: flex-end; padding-block: .65rem; gap: .5rem 1rem; }
+.site-ribbon ul { gap: .2rem; align-items: center; }
+.site-ribbon a {
+  display: block;
+  padding: .5rem .65rem;
+  border-radius: .35rem;
+  color: var(--ink);
+  font-size: .875rem;
+  line-height: 1.3;
+}
+.site-ribbon li a:hover { background: var(--panel); text-decoration: none; }
+.site-ribbon .site-ribbon-back { margin-inline-end: auto; }
+@media (min-width: 52rem) {
+  .site-ribbon { position: sticky; top: 0; z-index: 10; }
+  .site-ribbon ~ main :is(section, #business-inquiry) { scroll-margin-top: 4.5rem; }
+  .skip:focus { z-index: 11; }
+}
+
 /* The hero introduces the portfolio and holds the portrait alongside the name. */
 .hero{padding:clamp(3.5rem,9vw,8rem) 0;background:radial-gradient(ellipse at 80% 12%,var(--hero-glow),transparent 65%)}
 .eyebrow,.meta{font: .875rem/1.5 ui-monospace,monospace;color:var(--accent)}
