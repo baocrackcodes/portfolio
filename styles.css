@@ -2,6 +2,9 @@
 :root{color-scheme:dark;--bg:#1F2A44;--ink:#f6f3ef;--muted:#d4d9e3;--accent:#C7B8A6;--accent-hover:#e2d7ca;--focus:#F2EF38;--line:#52617b;--panel:#273550;--hero-glow:#354563}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
 a{color:var(--accent);text-underline-offset:.25em}
 a:focus-visible{outline:2px solid var(--focus);outline-offset:5px}
@@ -40,6 +43,72 @@ section:not(.hero){padding:clamp(2.7rem,6vw,5rem) 0;border-top:1px solid var(--l
 footer{padding:1.5rem 0;border-top:1px solid var(--line);color:var(--muted)}
 .skip{position:absolute;left:1rem;top:-10rem;background:var(--bg);padding:.5rem}.skip:focus{top:1rem}
 @media(max-width:38rem){.entry{grid-template-columns:1fr;gap:.3rem}}
+
+/* Dates and markers share a rail beside the experience descriptions. */
+.experience-timeline {
+  --date-column: 5.25rem;
+  --rail-column: 1.5rem;
+  --marker-offset: .8rem;
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+}
+.experience-timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--date-column) var(--rail-column) minmax(0, 1fr);
+  padding-bottom: 2.5rem;
+}
+.experience-timeline > li:last-child { padding-bottom: 0; }
+.experience-timeline > li::before,
+.experience-timeline > li::after {
+  content: "";
+  position: absolute;
+  top: var(--marker-offset);
+  left: calc(var(--date-column) + var(--rail-column) / 2);
+}
+.experience-timeline > li:not(:last-child)::before {
+  bottom: calc(-1 * var(--marker-offset));
+  border-left: 1px solid var(--accent);
+}
+.experience-timeline > li::after {
+  box-sizing: border-box;
+  width: .8rem;
+  height: .8rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+  transform: translate(-50%, -50%);
+}
+.experience-date {
+  margin: .15rem 0 0;
+  color: var(--muted);
+  font: .8125rem/1.4 ui-monospace, monospace;
+}
+.experience-date p { margin: 0; }
+.experience-year,
+.experience-date strong { color: var(--accent); font-size: .95rem; font-weight: 700; }
+.experience-date-year {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.experience-role { grid-column: 3; padding-left: .65rem; }
+.experience-role h3 { margin: 0; }
+.experience-role p { margin: .5rem 0 0; color: var(--muted); }
+.experience-role .experience-employer { margin-top: .15rem; color: var(--accent); }
+@media (max-width: 38rem) {
+  .experience-timeline { --date-column: 0rem; --rail-column: 1rem; }
+  .experience-timeline > li { grid-template-columns: var(--rail-column) minmax(0, 1fr); }
+  .experience-date,
+  .experience-role { grid-column: 2; padding-left: .75rem; }
+  .experience-date { margin-bottom: .3rem; }
+  .experience-date p { display: inline; }
+  .experience-year { margin-inline-end: .5rem; }
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .hero-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,32rem);align-items:center;gap:clamp(2rem,5vw,4rem)}
 .hero h1{font-size:clamp(3.3rem,8vw,6.5rem)}
@@ -175,6 +244,36 @@ video.project-video { height: auto; }
     body {
       animation: portfolio-background 1s linear both;
       animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Homepage scroll effects use native timelines and keep normal page scrolling. */
+@keyframes homepage-scroll-reveal {
+  from { opacity: .45; translate: 0 1rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes experience-rail-fill {
+  from { background-size: 100% 0%; }
+  to { background-size: 100% 100%; }
+}
+
+@supports (animation-timeline: scroll()) and (animation-range: entry 0% entry 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is(#work, #creative-work) .card,
+    .experience-role {
+      animation: homepage-scroll-reveal 1s ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+    .experience-timeline > li { view-timeline-name: --experience-row; }
+    .experience-timeline > li:not(:last-child)::before {
+      width: 1px;
+      border: 0;
+      background: linear-gradient(var(--accent), var(--accent)) top / 100% 0% no-repeat var(--line);
+      animation: experience-rail-fill 1s linear both;
+      animation-timeline: --experience-row;
+      animation-range: entry 80% cover 55%;
     }
   }
 }
